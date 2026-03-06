@@ -1,0 +1,21 @@
+
+name: Terraform CI
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: hashicorp/setup-terraform@v2
+      - run: terraform init
+      - run: terraform validate
+      - run: terraform fmt -check -recursive
+      - name: Security Scan
+        uses: aquasecurity/tfsec-action@v1
+      - run: terraform plan
+      - name: Test Execution Placeholder
+        run: echo "Run test_endpoints.py here"
